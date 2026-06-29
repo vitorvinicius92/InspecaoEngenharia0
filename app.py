@@ -78,162 +78,8 @@ def replace_everywhere_keep_template(doc, replacements, n_contratada=None):
             for table in part.tables:
                 _replace_table_text_keep_style(table, replacements, n_contratada)
 
-
-LOGO_PATH = APP_DIR / "plangecon_logo.png"
-
-def img_to_base64(path):
-    if not path.exists():
-        return ""
-    return base64.b64encode(path.read_bytes()).decode("utf-8")
-
-def render_custom_css():
-    st.markdown("""
-    <style>
-    .stApp {background: linear-gradient(180deg, #eef3f8 0%, #f7f9fb 100%);}
-    .block-container{padding-top:1.2rem;padding-bottom:2rem;max-width:1200px;}
-    .hero-wrap{background: linear-gradient(135deg, #0f2940 0%, #143c5e 55%, #184f77 100%);
-        border-radius:18px;padding:26px 28px 22px 28px;margin-bottom:18px;
-        box-shadow:0 10px 26px rgba(15,41,64,.18);border:1px solid rgba(255,255,255,.08);}
-    .hero-top{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;}
-    .hero-title{color:#ffffff;font-weight:800;font-size:2rem;line-height:1.1;margin:0;}
-    .hero-sub{color:rgba(255,255,255,.86);font-size:1rem;margin-top:8px;}
-    .hero-chip-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;}
-    .hero-chip{background:rgba(255,255,255,.10);color:#ffffff;border:1px solid rgba(255,255,255,.12);
-        border-radius:999px;padding:7px 12px;font-size:.86rem;font-weight:600;}
-    .hero-logo{background:rgba(255,255,255,.96);border-radius:14px;padding:12px 14px;
-        box-shadow:0 6px 18px rgba(0,0,0,.16);min-width:170px;text-align:center;}
-    .section-card{background:#ffffff;border:1px solid #d9e2ec;border-radius:16px;padding:18px 18px 8px 18px;
-        box-shadow:0 6px 20px rgba(15,41,64,.06);margin-bottom:14px;}
-    .section-title{color:#143c5e;font-size:1.08rem;font-weight:800;margin-bottom:4px;}
-    .section-sub{color:#5b7083;font-size:.92rem;margin-bottom:12px;}
-    .mini-badge{display:inline-block;background:#eaf2f8;color:#143c5e;font-weight:700;font-size:.78rem;
-        border-radius:999px;padding:4px 10px;margin-bottom:8px;border:1px solid #d6e3ef;}
-    .status-panel{background: linear-gradient(180deg, #ffffff 0%, #f9fbfd 100%);border:1px solid #d9e2ec;
-        border-radius:16px;padding:14px 16px;box-shadow:0 6px 20px rgba(15,41,64,.05);}
-    .status-grid{display:grid;grid-template-columns: repeat(3, minmax(0,1fr));gap:10px;margin-top:10px;}
-    .status-item{background:#f4f8fb;border:1px solid #e1ebf3;border-radius:14px;padding:12px 14px;}
-    .status-item-label{color:#6d7f8e;font-size:.78rem;font-weight:700;text-transform:uppercase;}
-    .status-item-value{color:#143c5e;font-size:1.1rem;font-weight:800;margin-top:4px;}
-    div[data-baseweb="tab-list"]{gap:8px;}
-    button[data-baseweb="tab"]{background:#edf3f8 !important;border:1px solid #d9e2ec !important;border-radius:12px !important;padding:8px 14px !important;}
-    button[data-baseweb="tab"][aria-selected="true"]{background:#143c5e !important;color:#fff !important;border-color:#143c5e !important;}
-    div.stButton > button {border-radius: 12px;border: 1px solid #143c5e;font-weight: 700;padding: .65rem 1rem;}
-    div.stDownloadButton > button {border-radius: 12px;font-weight: 700;padding: .65rem 1rem;}
-    div[data-testid="stFileUploader"]{background:#f8fbfd;border:1px dashed #b8cad9;border-radius:14px;padding:8px;}
-    .stAlert{border-radius:14px;}
-    @media (max-width: 900px){.status-grid{grid-template-columns:1fr;}.hero-title{font-size:1.55rem;}.hero-top{align-items:flex-start;}}
-    </style>
-    """, unsafe_allow_html=True)
-
-def render_hero():
-    logo_b64 = img_to_base64(LOGO_PATH)
-    logo_html = f'<img src="data:image/png;base64,{logo_b64}" style="max-width:220px; width:100%; height:auto;">' if logo_b64 else '<div style="font-weight:800;color:#143c5e;">PLANGECON</div>'
-    st.markdown(f"""
-    <div class="hero-wrap">
-      <div class="hero-top">
-        <div>
-          <div class="hero-title">Relatório de Inspeção<br>Engenharia / Qualidade</div>
-          <div class="hero-sub">Aplicativo técnico com visual corporativo de engenharia, geração de PDF e inclusão de fotos por situação.</div>
-          <div class="hero-chip-row">
-            <div class="hero-chip">Template oficial preservado</div>
-            <div class="hero-chip">Fotos por não conformidade</div>
-            <div class="hero-chip">DOCX + PDF</div>
-          </div>
-        </div>
-        <div class="hero-logo">{logo_html}</div>
-      </div>
-    </div>
-    """, unsafe_allow_html=True)
-
-def open_section(title, subtitle, badge=None):
-    badge_html = f'<div class="mini-badge">{badge}</div>' if badge else ""
-    st.markdown(
-        f'<div class="section-card">{badge_html}<div class="section-title">{title}</div><div class="section-sub">{subtitle}</div>',
-        unsafe_allow_html=True
-    )
-
-def close_section():
-    st.markdown("</div>", unsafe_allow_html=True)
-
 # ==============================
 # Utilitários de preservação DOCX
-
-LOGO_PATH = APP_DIR / "plangecon_logo.png"
-
-def img_to_base64(path):
-    if not path.exists():
-        return ""
-    return base64.b64encode(path.read_bytes()).decode("utf-8")
-
-def render_custom_css():
-    st.markdown("""
-    <style>
-    .stApp {background: linear-gradient(180deg, #eef3f8 0%, #f7f9fb 100%);}
-    .block-container{padding-top:1.2rem;padding-bottom:2rem;max-width:1200px;}
-    .hero-wrap{background: linear-gradient(135deg, #0f2940 0%, #143c5e 55%, #184f77 100%);
-        border-radius:18px;padding:26px 28px 22px 28px;margin-bottom:18px;
-        box-shadow:0 10px 26px rgba(15,41,64,.18);border:1px solid rgba(255,255,255,.08);}
-    .hero-top{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;}
-    .hero-title{color:#ffffff;font-weight:800;font-size:2rem;line-height:1.1;margin:0;}
-    .hero-sub{color:rgba(255,255,255,.86);font-size:1rem;margin-top:8px;}
-    .hero-chip-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;}
-    .hero-chip{background:rgba(255,255,255,.10);color:#ffffff;border:1px solid rgba(255,255,255,.12);
-        border-radius:999px;padding:7px 12px;font-size:.86rem;font-weight:600;}
-    .hero-logo{background:rgba(255,255,255,.96);border-radius:14px;padding:12px 14px;
-        box-shadow:0 6px 18px rgba(0,0,0,.16);min-width:170px;text-align:center;}
-    .section-card{background:#ffffff;border:1px solid #d9e2ec;border-radius:16px;padding:18px 18px 8px 18px;
-        box-shadow:0 6px 20px rgba(15,41,64,.06);margin-bottom:14px;}
-    .section-title{color:#143c5e;font-size:1.08rem;font-weight:800;margin-bottom:4px;}
-    .section-sub{color:#5b7083;font-size:.92rem;margin-bottom:12px;}
-    .mini-badge{display:inline-block;background:#eaf2f8;color:#143c5e;font-weight:700;font-size:.78rem;
-        border-radius:999px;padding:4px 10px;margin-bottom:8px;border:1px solid #d6e3ef;}
-    .status-panel{background: linear-gradient(180deg, #ffffff 0%, #f9fbfd 100%);border:1px solid #d9e2ec;
-        border-radius:16px;padding:14px 16px;box-shadow:0 6px 20px rgba(15,41,64,.05);}
-    .status-grid{display:grid;grid-template-columns: repeat(3, minmax(0,1fr));gap:10px;margin-top:10px;}
-    .status-item{background:#f4f8fb;border:1px solid #e1ebf3;border-radius:14px;padding:12px 14px;}
-    .status-item-label{color:#6d7f8e;font-size:.78rem;font-weight:700;text-transform:uppercase;}
-    .status-item-value{color:#143c5e;font-size:1.1rem;font-weight:800;margin-top:4px;}
-    div[data-baseweb="tab-list"]{gap:8px;}
-    button[data-baseweb="tab"]{background:#edf3f8 !important;border:1px solid #d9e2ec !important;border-radius:12px !important;padding:8px 14px !important;}
-    button[data-baseweb="tab"][aria-selected="true"]{background:#143c5e !important;color:#fff !important;border-color:#143c5e !important;}
-    div.stButton > button {border-radius: 12px;border: 1px solid #143c5e;font-weight: 700;padding: .65rem 1rem;}
-    div.stDownloadButton > button {border-radius: 12px;font-weight: 700;padding: .65rem 1rem;}
-    div[data-testid="stFileUploader"]{background:#f8fbfd;border:1px dashed #b8cad9;border-radius:14px;padding:8px;}
-    .stAlert{border-radius:14px;}
-    @media (max-width: 900px){.status-grid{grid-template-columns:1fr;}.hero-title{font-size:1.55rem;}.hero-top{align-items:flex-start;}}
-    </style>
-    """, unsafe_allow_html=True)
-
-def render_hero():
-    logo_b64 = img_to_base64(LOGO_PATH)
-    logo_html = f'<img src="data:image/png;base64,{logo_b64}" style="max-width:220px; width:100%; height:auto;">' if logo_b64 else '<div style="font-weight:800;color:#143c5e;">PLANGECON</div>'
-    st.markdown(f"""
-    <div class="hero-wrap">
-      <div class="hero-top">
-        <div>
-          <div class="hero-title">Relatório de Inspeção<br>Engenharia / Qualidade</div>
-          <div class="hero-sub">Aplicativo técnico com visual corporativo de engenharia, geração de PDF e inclusão de fotos por situação.</div>
-          <div class="hero-chip-row">
-            <div class="hero-chip">Template oficial preservado</div>
-            <div class="hero-chip">Fotos por não conformidade</div>
-            <div class="hero-chip">DOCX + PDF</div>
-          </div>
-        </div>
-        <div class="hero-logo">{logo_html}</div>
-      </div>
-    </div>
-    """, unsafe_allow_html=True)
-
-def open_section(title, subtitle, badge=None):
-    badge_html = f'<div class="mini-badge">{badge}</div>' if badge else ""
-    st.markdown(
-        f'<div class="section-card">{badge_html}<div class="section-title">{title}</div><div class="section-sub">{subtitle}</div>',
-        unsafe_allow_html=True
-    )
-
-def close_section():
-    st.markdown("</div>", unsafe_allow_html=True)
-
 # ==============================
 
 def _copy_rpr_from_first_run(paragraph: Paragraph):
@@ -337,162 +183,8 @@ def sanitize_filename(name: str) -> str:
     return name or 'relatorio_inspecao'
 
 
-
-LOGO_PATH = APP_DIR / "plangecon_logo.png"
-
-def img_to_base64(path):
-    if not path.exists():
-        return ""
-    return base64.b64encode(path.read_bytes()).decode("utf-8")
-
-def render_custom_css():
-    st.markdown("""
-    <style>
-    .stApp {background: linear-gradient(180deg, #eef3f8 0%, #f7f9fb 100%);}
-    .block-container{padding-top:1.2rem;padding-bottom:2rem;max-width:1200px;}
-    .hero-wrap{background: linear-gradient(135deg, #0f2940 0%, #143c5e 55%, #184f77 100%);
-        border-radius:18px;padding:26px 28px 22px 28px;margin-bottom:18px;
-        box-shadow:0 10px 26px rgba(15,41,64,.18);border:1px solid rgba(255,255,255,.08);}
-    .hero-top{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;}
-    .hero-title{color:#ffffff;font-weight:800;font-size:2rem;line-height:1.1;margin:0;}
-    .hero-sub{color:rgba(255,255,255,.86);font-size:1rem;margin-top:8px;}
-    .hero-chip-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;}
-    .hero-chip{background:rgba(255,255,255,.10);color:#ffffff;border:1px solid rgba(255,255,255,.12);
-        border-radius:999px;padding:7px 12px;font-size:.86rem;font-weight:600;}
-    .hero-logo{background:rgba(255,255,255,.96);border-radius:14px;padding:12px 14px;
-        box-shadow:0 6px 18px rgba(0,0,0,.16);min-width:170px;text-align:center;}
-    .section-card{background:#ffffff;border:1px solid #d9e2ec;border-radius:16px;padding:18px 18px 8px 18px;
-        box-shadow:0 6px 20px rgba(15,41,64,.06);margin-bottom:14px;}
-    .section-title{color:#143c5e;font-size:1.08rem;font-weight:800;margin-bottom:4px;}
-    .section-sub{color:#5b7083;font-size:.92rem;margin-bottom:12px;}
-    .mini-badge{display:inline-block;background:#eaf2f8;color:#143c5e;font-weight:700;font-size:.78rem;
-        border-radius:999px;padding:4px 10px;margin-bottom:8px;border:1px solid #d6e3ef;}
-    .status-panel{background: linear-gradient(180deg, #ffffff 0%, #f9fbfd 100%);border:1px solid #d9e2ec;
-        border-radius:16px;padding:14px 16px;box-shadow:0 6px 20px rgba(15,41,64,.05);}
-    .status-grid{display:grid;grid-template-columns: repeat(3, minmax(0,1fr));gap:10px;margin-top:10px;}
-    .status-item{background:#f4f8fb;border:1px solid #e1ebf3;border-radius:14px;padding:12px 14px;}
-    .status-item-label{color:#6d7f8e;font-size:.78rem;font-weight:700;text-transform:uppercase;}
-    .status-item-value{color:#143c5e;font-size:1.1rem;font-weight:800;margin-top:4px;}
-    div[data-baseweb="tab-list"]{gap:8px;}
-    button[data-baseweb="tab"]{background:#edf3f8 !important;border:1px solid #d9e2ec !important;border-radius:12px !important;padding:8px 14px !important;}
-    button[data-baseweb="tab"][aria-selected="true"]{background:#143c5e !important;color:#fff !important;border-color:#143c5e !important;}
-    div.stButton > button {border-radius: 12px;border: 1px solid #143c5e;font-weight: 700;padding: .65rem 1rem;}
-    div.stDownloadButton > button {border-radius: 12px;font-weight: 700;padding: .65rem 1rem;}
-    div[data-testid="stFileUploader"]{background:#f8fbfd;border:1px dashed #b8cad9;border-radius:14px;padding:8px;}
-    .stAlert{border-radius:14px;}
-    @media (max-width: 900px){.status-grid{grid-template-columns:1fr;}.hero-title{font-size:1.55rem;}.hero-top{align-items:flex-start;}}
-    </style>
-    """, unsafe_allow_html=True)
-
-def render_hero():
-    logo_b64 = img_to_base64(LOGO_PATH)
-    logo_html = f'<img src="data:image/png;base64,{logo_b64}" style="max-width:220px; width:100%; height:auto;">' if logo_b64 else '<div style="font-weight:800;color:#143c5e;">PLANGECON</div>'
-    st.markdown(f"""
-    <div class="hero-wrap">
-      <div class="hero-top">
-        <div>
-          <div class="hero-title">Relatório de Inspeção<br>Engenharia / Qualidade</div>
-          <div class="hero-sub">Aplicativo técnico com visual corporativo de engenharia, geração de PDF e inclusão de fotos por situação.</div>
-          <div class="hero-chip-row">
-            <div class="hero-chip">Template oficial preservado</div>
-            <div class="hero-chip">Fotos por não conformidade</div>
-            <div class="hero-chip">DOCX + PDF</div>
-          </div>
-        </div>
-        <div class="hero-logo">{logo_html}</div>
-      </div>
-    </div>
-    """, unsafe_allow_html=True)
-
-def open_section(title, subtitle, badge=None):
-    badge_html = f'<div class="mini-badge">{badge}</div>' if badge else ""
-    st.markdown(
-        f'<div class="section-card">{badge_html}<div class="section-title">{title}</div><div class="section-sub">{subtitle}</div>',
-        unsafe_allow_html=True
-    )
-
-def close_section():
-    st.markdown("</div>", unsafe_allow_html=True)
-
 # ==============================
 # Preenchimento do template
-
-LOGO_PATH = APP_DIR / "plangecon_logo.png"
-
-def img_to_base64(path):
-    if not path.exists():
-        return ""
-    return base64.b64encode(path.read_bytes()).decode("utf-8")
-
-def render_custom_css():
-    st.markdown("""
-    <style>
-    .stApp {background: linear-gradient(180deg, #eef3f8 0%, #f7f9fb 100%);}
-    .block-container{padding-top:1.2rem;padding-bottom:2rem;max-width:1200px;}
-    .hero-wrap{background: linear-gradient(135deg, #0f2940 0%, #143c5e 55%, #184f77 100%);
-        border-radius:18px;padding:26px 28px 22px 28px;margin-bottom:18px;
-        box-shadow:0 10px 26px rgba(15,41,64,.18);border:1px solid rgba(255,255,255,.08);}
-    .hero-top{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;}
-    .hero-title{color:#ffffff;font-weight:800;font-size:2rem;line-height:1.1;margin:0;}
-    .hero-sub{color:rgba(255,255,255,.86);font-size:1rem;margin-top:8px;}
-    .hero-chip-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;}
-    .hero-chip{background:rgba(255,255,255,.10);color:#ffffff;border:1px solid rgba(255,255,255,.12);
-        border-radius:999px;padding:7px 12px;font-size:.86rem;font-weight:600;}
-    .hero-logo{background:rgba(255,255,255,.96);border-radius:14px;padding:12px 14px;
-        box-shadow:0 6px 18px rgba(0,0,0,.16);min-width:170px;text-align:center;}
-    .section-card{background:#ffffff;border:1px solid #d9e2ec;border-radius:16px;padding:18px 18px 8px 18px;
-        box-shadow:0 6px 20px rgba(15,41,64,.06);margin-bottom:14px;}
-    .section-title{color:#143c5e;font-size:1.08rem;font-weight:800;margin-bottom:4px;}
-    .section-sub{color:#5b7083;font-size:.92rem;margin-bottom:12px;}
-    .mini-badge{display:inline-block;background:#eaf2f8;color:#143c5e;font-weight:700;font-size:.78rem;
-        border-radius:999px;padding:4px 10px;margin-bottom:8px;border:1px solid #d6e3ef;}
-    .status-panel{background: linear-gradient(180deg, #ffffff 0%, #f9fbfd 100%);border:1px solid #d9e2ec;
-        border-radius:16px;padding:14px 16px;box-shadow:0 6px 20px rgba(15,41,64,.05);}
-    .status-grid{display:grid;grid-template-columns: repeat(3, minmax(0,1fr));gap:10px;margin-top:10px;}
-    .status-item{background:#f4f8fb;border:1px solid #e1ebf3;border-radius:14px;padding:12px 14px;}
-    .status-item-label{color:#6d7f8e;font-size:.78rem;font-weight:700;text-transform:uppercase;}
-    .status-item-value{color:#143c5e;font-size:1.1rem;font-weight:800;margin-top:4px;}
-    div[data-baseweb="tab-list"]{gap:8px;}
-    button[data-baseweb="tab"]{background:#edf3f8 !important;border:1px solid #d9e2ec !important;border-radius:12px !important;padding:8px 14px !important;}
-    button[data-baseweb="tab"][aria-selected="true"]{background:#143c5e !important;color:#fff !important;border-color:#143c5e !important;}
-    div.stButton > button {border-radius: 12px;border: 1px solid #143c5e;font-weight: 700;padding: .65rem 1rem;}
-    div.stDownloadButton > button {border-radius: 12px;font-weight: 700;padding: .65rem 1rem;}
-    div[data-testid="stFileUploader"]{background:#f8fbfd;border:1px dashed #b8cad9;border-radius:14px;padding:8px;}
-    .stAlert{border-radius:14px;}
-    @media (max-width: 900px){.status-grid{grid-template-columns:1fr;}.hero-title{font-size:1.55rem;}.hero-top{align-items:flex-start;}}
-    </style>
-    """, unsafe_allow_html=True)
-
-def render_hero():
-    logo_b64 = img_to_base64(LOGO_PATH)
-    logo_html = f'<img src="data:image/png;base64,{logo_b64}" style="max-width:220px; width:100%; height:auto;">' if logo_b64 else '<div style="font-weight:800;color:#143c5e;">PLANGECON</div>'
-    st.markdown(f"""
-    <div class="hero-wrap">
-      <div class="hero-top">
-        <div>
-          <div class="hero-title">Relatório de Inspeção<br>Engenharia / Qualidade</div>
-          <div class="hero-sub">Aplicativo técnico com visual corporativo de engenharia, geração de PDF e inclusão de fotos por situação.</div>
-          <div class="hero-chip-row">
-            <div class="hero-chip">Template oficial preservado</div>
-            <div class="hero-chip">Fotos por não conformidade</div>
-            <div class="hero-chip">DOCX + PDF</div>
-          </div>
-        </div>
-        <div class="hero-logo">{logo_html}</div>
-      </div>
-    </div>
-    """, unsafe_allow_html=True)
-
-def open_section(title, subtitle, badge=None):
-    badge_html = f'<div class="mini-badge">{badge}</div>' if badge else ""
-    st.markdown(
-        f'<div class="section-card">{badge_html}<div class="section-title">{title}</div><div class="section-sub">{subtitle}</div>',
-        unsafe_allow_html=True
-    )
-
-def close_section():
-    st.markdown("</div>", unsafe_allow_html=True)
-
 # ==============================
 
 def fill_header(doc: Document, dados: dict) -> None:
@@ -663,162 +355,8 @@ def build_docx(template_path: Path, dados: dict, situacoes: list[dict], out_dir:
     return out_path
 
 
-
-LOGO_PATH = APP_DIR / "plangecon_logo.png"
-
-def img_to_base64(path):
-    if not path.exists():
-        return ""
-    return base64.b64encode(path.read_bytes()).decode("utf-8")
-
-def render_custom_css():
-    st.markdown("""
-    <style>
-    .stApp {background: linear-gradient(180deg, #eef3f8 0%, #f7f9fb 100%);}
-    .block-container{padding-top:1.2rem;padding-bottom:2rem;max-width:1200px;}
-    .hero-wrap{background: linear-gradient(135deg, #0f2940 0%, #143c5e 55%, #184f77 100%);
-        border-radius:18px;padding:26px 28px 22px 28px;margin-bottom:18px;
-        box-shadow:0 10px 26px rgba(15,41,64,.18);border:1px solid rgba(255,255,255,.08);}
-    .hero-top{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;}
-    .hero-title{color:#ffffff;font-weight:800;font-size:2rem;line-height:1.1;margin:0;}
-    .hero-sub{color:rgba(255,255,255,.86);font-size:1rem;margin-top:8px;}
-    .hero-chip-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;}
-    .hero-chip{background:rgba(255,255,255,.10);color:#ffffff;border:1px solid rgba(255,255,255,.12);
-        border-radius:999px;padding:7px 12px;font-size:.86rem;font-weight:600;}
-    .hero-logo{background:rgba(255,255,255,.96);border-radius:14px;padding:12px 14px;
-        box-shadow:0 6px 18px rgba(0,0,0,.16);min-width:170px;text-align:center;}
-    .section-card{background:#ffffff;border:1px solid #d9e2ec;border-radius:16px;padding:18px 18px 8px 18px;
-        box-shadow:0 6px 20px rgba(15,41,64,.06);margin-bottom:14px;}
-    .section-title{color:#143c5e;font-size:1.08rem;font-weight:800;margin-bottom:4px;}
-    .section-sub{color:#5b7083;font-size:.92rem;margin-bottom:12px;}
-    .mini-badge{display:inline-block;background:#eaf2f8;color:#143c5e;font-weight:700;font-size:.78rem;
-        border-radius:999px;padding:4px 10px;margin-bottom:8px;border:1px solid #d6e3ef;}
-    .status-panel{background: linear-gradient(180deg, #ffffff 0%, #f9fbfd 100%);border:1px solid #d9e2ec;
-        border-radius:16px;padding:14px 16px;box-shadow:0 6px 20px rgba(15,41,64,.05);}
-    .status-grid{display:grid;grid-template-columns: repeat(3, minmax(0,1fr));gap:10px;margin-top:10px;}
-    .status-item{background:#f4f8fb;border:1px solid #e1ebf3;border-radius:14px;padding:12px 14px;}
-    .status-item-label{color:#6d7f8e;font-size:.78rem;font-weight:700;text-transform:uppercase;}
-    .status-item-value{color:#143c5e;font-size:1.1rem;font-weight:800;margin-top:4px;}
-    div[data-baseweb="tab-list"]{gap:8px;}
-    button[data-baseweb="tab"]{background:#edf3f8 !important;border:1px solid #d9e2ec !important;border-radius:12px !important;padding:8px 14px !important;}
-    button[data-baseweb="tab"][aria-selected="true"]{background:#143c5e !important;color:#fff !important;border-color:#143c5e !important;}
-    div.stButton > button {border-radius: 12px;border: 1px solid #143c5e;font-weight: 700;padding: .65rem 1rem;}
-    div.stDownloadButton > button {border-radius: 12px;font-weight: 700;padding: .65rem 1rem;}
-    div[data-testid="stFileUploader"]{background:#f8fbfd;border:1px dashed #b8cad9;border-radius:14px;padding:8px;}
-    .stAlert{border-radius:14px;}
-    @media (max-width: 900px){.status-grid{grid-template-columns:1fr;}.hero-title{font-size:1.55rem;}.hero-top{align-items:flex-start;}}
-    </style>
-    """, unsafe_allow_html=True)
-
-def render_hero():
-    logo_b64 = img_to_base64(LOGO_PATH)
-    logo_html = f'<img src="data:image/png;base64,{logo_b64}" style="max-width:220px; width:100%; height:auto;">' if logo_b64 else '<div style="font-weight:800;color:#143c5e;">PLANGECON</div>'
-    st.markdown(f"""
-    <div class="hero-wrap">
-      <div class="hero-top">
-        <div>
-          <div class="hero-title">Relatório de Inspeção<br>Engenharia / Qualidade</div>
-          <div class="hero-sub">Aplicativo técnico com visual corporativo de engenharia, geração de PDF e inclusão de fotos por situação.</div>
-          <div class="hero-chip-row">
-            <div class="hero-chip">Template oficial preservado</div>
-            <div class="hero-chip">Fotos por não conformidade</div>
-            <div class="hero-chip">DOCX + PDF</div>
-          </div>
-        </div>
-        <div class="hero-logo">{logo_html}</div>
-      </div>
-    </div>
-    """, unsafe_allow_html=True)
-
-def open_section(title, subtitle, badge=None):
-    badge_html = f'<div class="mini-badge">{badge}</div>' if badge else ""
-    st.markdown(
-        f'<div class="section-card">{badge_html}<div class="section-title">{title}</div><div class="section-sub">{subtitle}</div>',
-        unsafe_allow_html=True
-    )
-
-def close_section():
-    st.markdown("</div>", unsafe_allow_html=True)
-
 # ==============================
 # Conversão PDF
-
-LOGO_PATH = APP_DIR / "plangecon_logo.png"
-
-def img_to_base64(path):
-    if not path.exists():
-        return ""
-    return base64.b64encode(path.read_bytes()).decode("utf-8")
-
-def render_custom_css():
-    st.markdown("""
-    <style>
-    .stApp {background: linear-gradient(180deg, #eef3f8 0%, #f7f9fb 100%);}
-    .block-container{padding-top:1.2rem;padding-bottom:2rem;max-width:1200px;}
-    .hero-wrap{background: linear-gradient(135deg, #0f2940 0%, #143c5e 55%, #184f77 100%);
-        border-radius:18px;padding:26px 28px 22px 28px;margin-bottom:18px;
-        box-shadow:0 10px 26px rgba(15,41,64,.18);border:1px solid rgba(255,255,255,.08);}
-    .hero-top{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;}
-    .hero-title{color:#ffffff;font-weight:800;font-size:2rem;line-height:1.1;margin:0;}
-    .hero-sub{color:rgba(255,255,255,.86);font-size:1rem;margin-top:8px;}
-    .hero-chip-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;}
-    .hero-chip{background:rgba(255,255,255,.10);color:#ffffff;border:1px solid rgba(255,255,255,.12);
-        border-radius:999px;padding:7px 12px;font-size:.86rem;font-weight:600;}
-    .hero-logo{background:rgba(255,255,255,.96);border-radius:14px;padding:12px 14px;
-        box-shadow:0 6px 18px rgba(0,0,0,.16);min-width:170px;text-align:center;}
-    .section-card{background:#ffffff;border:1px solid #d9e2ec;border-radius:16px;padding:18px 18px 8px 18px;
-        box-shadow:0 6px 20px rgba(15,41,64,.06);margin-bottom:14px;}
-    .section-title{color:#143c5e;font-size:1.08rem;font-weight:800;margin-bottom:4px;}
-    .section-sub{color:#5b7083;font-size:.92rem;margin-bottom:12px;}
-    .mini-badge{display:inline-block;background:#eaf2f8;color:#143c5e;font-weight:700;font-size:.78rem;
-        border-radius:999px;padding:4px 10px;margin-bottom:8px;border:1px solid #d6e3ef;}
-    .status-panel{background: linear-gradient(180deg, #ffffff 0%, #f9fbfd 100%);border:1px solid #d9e2ec;
-        border-radius:16px;padding:14px 16px;box-shadow:0 6px 20px rgba(15,41,64,.05);}
-    .status-grid{display:grid;grid-template-columns: repeat(3, minmax(0,1fr));gap:10px;margin-top:10px;}
-    .status-item{background:#f4f8fb;border:1px solid #e1ebf3;border-radius:14px;padding:12px 14px;}
-    .status-item-label{color:#6d7f8e;font-size:.78rem;font-weight:700;text-transform:uppercase;}
-    .status-item-value{color:#143c5e;font-size:1.1rem;font-weight:800;margin-top:4px;}
-    div[data-baseweb="tab-list"]{gap:8px;}
-    button[data-baseweb="tab"]{background:#edf3f8 !important;border:1px solid #d9e2ec !important;border-radius:12px !important;padding:8px 14px !important;}
-    button[data-baseweb="tab"][aria-selected="true"]{background:#143c5e !important;color:#fff !important;border-color:#143c5e !important;}
-    div.stButton > button {border-radius: 12px;border: 1px solid #143c5e;font-weight: 700;padding: .65rem 1rem;}
-    div.stDownloadButton > button {border-radius: 12px;font-weight: 700;padding: .65rem 1rem;}
-    div[data-testid="stFileUploader"]{background:#f8fbfd;border:1px dashed #b8cad9;border-radius:14px;padding:8px;}
-    .stAlert{border-radius:14px;}
-    @media (max-width: 900px){.status-grid{grid-template-columns:1fr;}.hero-title{font-size:1.55rem;}.hero-top{align-items:flex-start;}}
-    </style>
-    """, unsafe_allow_html=True)
-
-def render_hero():
-    logo_b64 = img_to_base64(LOGO_PATH)
-    logo_html = f'<img src="data:image/png;base64,{logo_b64}" style="max-width:220px; width:100%; height:auto;">' if logo_b64 else '<div style="font-weight:800;color:#143c5e;">PLANGECON</div>'
-    st.markdown(f"""
-    <div class="hero-wrap">
-      <div class="hero-top">
-        <div>
-          <div class="hero-title">Relatório de Inspeção<br>Engenharia / Qualidade</div>
-          <div class="hero-sub">Aplicativo técnico com visual corporativo de engenharia, geração de PDF e inclusão de fotos por situação.</div>
-          <div class="hero-chip-row">
-            <div class="hero-chip">Template oficial preservado</div>
-            <div class="hero-chip">Fotos por não conformidade</div>
-            <div class="hero-chip">DOCX + PDF</div>
-          </div>
-        </div>
-        <div class="hero-logo">{logo_html}</div>
-      </div>
-    </div>
-    """, unsafe_allow_html=True)
-
-def open_section(title, subtitle, badge=None):
-    badge_html = f'<div class="mini-badge">{badge}</div>' if badge else ""
-    st.markdown(
-        f'<div class="section-card">{badge_html}<div class="section-title">{title}</div><div class="section-sub">{subtitle}</div>',
-        unsafe_allow_html=True
-    )
-
-def close_section():
-    st.markdown("</div>", unsafe_allow_html=True)
-
 # ==============================
 
 def find_libreoffice() -> str | None:
@@ -862,175 +400,478 @@ def convert_to_pdf(docx_path: Path, out_dir: Path) -> tuple[Path | None, str | N
 
 
 
+# ==============================
+# Interface Streamlit - UI PRO
+# ==============================
+
 LOGO_PATH = APP_DIR / "plangecon_logo.png"
 
-def img_to_base64(path):
+
+def _img_b64(path: Path) -> str:
     if not path.exists():
         return ""
     return base64.b64encode(path.read_bytes()).decode("utf-8")
 
-def render_custom_css():
+
+def inject_css():
     st.markdown("""
     <style>
-    .stApp {background: linear-gradient(180deg, #eef3f8 0%, #f7f9fb 100%);}
-    .block-container{padding-top:1.2rem;padding-bottom:2rem;max-width:1200px;}
-    .hero-wrap{background: linear-gradient(135deg, #0f2940 0%, #143c5e 55%, #184f77 100%);
-        border-radius:18px;padding:26px 28px 22px 28px;margin-bottom:18px;
-        box-shadow:0 10px 26px rgba(15,41,64,.18);border:1px solid rgba(255,255,255,.08);}
-    .hero-top{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;}
-    .hero-title{color:#ffffff;font-weight:800;font-size:2rem;line-height:1.1;margin:0;}
-    .hero-sub{color:rgba(255,255,255,.86);font-size:1rem;margin-top:8px;}
-    .hero-chip-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;}
-    .hero-chip{background:rgba(255,255,255,.10);color:#ffffff;border:1px solid rgba(255,255,255,.12);
-        border-radius:999px;padding:7px 12px;font-size:.86rem;font-weight:600;}
-    .hero-logo{background:rgba(255,255,255,.96);border-radius:14px;padding:12px 14px;
-        box-shadow:0 6px 18px rgba(0,0,0,.16);min-width:170px;text-align:center;}
-    .section-card{background:#ffffff;border:1px solid #d9e2ec;border-radius:16px;padding:18px 18px 8px 18px;
-        box-shadow:0 6px 20px rgba(15,41,64,.06);margin-bottom:14px;}
-    .section-title{color:#143c5e;font-size:1.08rem;font-weight:800;margin-bottom:4px;}
-    .section-sub{color:#5b7083;font-size:.92rem;margin-bottom:12px;}
-    .mini-badge{display:inline-block;background:#eaf2f8;color:#143c5e;font-weight:700;font-size:.78rem;
-        border-radius:999px;padding:4px 10px;margin-bottom:8px;border:1px solid #d6e3ef;}
-    .status-panel{background: linear-gradient(180deg, #ffffff 0%, #f9fbfd 100%);border:1px solid #d9e2ec;
-        border-radius:16px;padding:14px 16px;box-shadow:0 6px 20px rgba(15,41,64,.05);}
-    .status-grid{display:grid;grid-template-columns: repeat(3, minmax(0,1fr));gap:10px;margin-top:10px;}
-    .status-item{background:#f4f8fb;border:1px solid #e1ebf3;border-radius:14px;padding:12px 14px;}
-    .status-item-label{color:#6d7f8e;font-size:.78rem;font-weight:700;text-transform:uppercase;}
-    .status-item-value{color:#143c5e;font-size:1.1rem;font-weight:800;margin-top:4px;}
-    div[data-baseweb="tab-list"]{gap:8px;}
-    button[data-baseweb="tab"]{background:#edf3f8 !important;border:1px solid #d9e2ec !important;border-radius:12px !important;padding:8px 14px !important;}
-    button[data-baseweb="tab"][aria-selected="true"]{background:#143c5e !important;color:#fff !important;border-color:#143c5e !important;}
-    div.stButton > button {border-radius: 12px;border: 1px solid #143c5e;font-weight: 700;padding: .65rem 1rem;}
-    div.stDownloadButton > button {border-radius: 12px;font-weight: 700;padding: .65rem 1rem;}
-    div[data-testid="stFileUploader"]{background:#f8fbfd;border:1px dashed #b8cad9;border-radius:14px;padding:8px;}
-    .stAlert{border-radius:14px;}
-    @media (max-width: 900px){.status-grid{grid-template-columns:1fr;}.hero-title{font-size:1.55rem;}.hero-top{align-items:flex-start;}}
+        :root{
+            --navy:#0B253D;
+            --navy2:#123A5A;
+            --blue:#1D5F8F;
+            --cyan:#EAF4FB;
+            --line:#D8E3EC;
+            --text:#1E2633;
+            --muted:#687789;
+            --green:#008C61;
+            --yellow:#F4C542;
+            --white:#FFFFFF;
+            --danger:#B83232;
+        }
+
+        .stApp{
+            background:
+              radial-gradient(circle at 12% 10%, rgba(0,140,97,.09), transparent 28%),
+              radial-gradient(circle at 85% 8%, rgba(244,197,66,.14), transparent 26%),
+              linear-gradient(180deg,#F4F8FB 0%, #EEF3F7 100%);
+            color:var(--text);
+        }
+
+        .block-container{
+            max-width:1280px;
+            padding-top:1.1rem;
+            padding-bottom:3rem;
+        }
+
+        header[data-testid="stHeader"]{
+            background:rgba(244,248,251,.75);
+            backdrop-filter: blur(10px);
+        }
+
+        section[data-testid="stSidebar"]{
+            background:linear-gradient(180deg,#0B253D 0%,#123A5A 100%);
+            border-right:1px solid rgba(255,255,255,.08);
+        }
+
+        section[data-testid="stSidebar"] *{
+            color:#fff;
+        }
+
+        section[data-testid="stSidebar"] .stAlert{
+            background:rgba(255,255,255,.08);
+            border:1px solid rgba(255,255,255,.13);
+            color:#fff;
+        }
+
+        .pro-hero{
+            background:
+                linear-gradient(135deg,rgba(11,37,61,.98) 0%,rgba(18,58,90,.98) 55%,rgba(29,95,143,.98) 100%);
+            border-radius:24px;
+            padding:30px;
+            box-shadow:0 18px 40px rgba(11,37,61,.20);
+            border:1px solid rgba(255,255,255,.12);
+            overflow:hidden;
+            position:relative;
+            margin-bottom:20px;
+        }
+
+        .pro-hero:before{
+            content:"";
+            position:absolute;
+            width:430px;
+            height:430px;
+            border-radius:50%;
+            background:radial-gradient(circle,rgba(244,197,66,.22),transparent 65%);
+            right:-160px;
+            top:-220px;
+        }
+
+        .hero-content{
+            display:flex;
+            justify-content:space-between;
+            gap:24px;
+            align-items:center;
+            position:relative;
+            z-index:1;
+        }
+
+        .brand-box{
+            background:#fff;
+            border-radius:18px;
+            padding:14px 18px;
+            min-width:240px;
+            text-align:center;
+            box-shadow:0 14px 28px rgba(0,0,0,.18);
+        }
+
+        .eyebrow{
+            display:inline-flex;
+            align-items:center;
+            gap:8px;
+            background:rgba(255,255,255,.10);
+            border:1px solid rgba(255,255,255,.16);
+            color:#DFF3FF;
+            padding:7px 12px;
+            border-radius:999px;
+            font-size:.82rem;
+            font-weight:700;
+            letter-spacing:.04em;
+            text-transform:uppercase;
+            margin-bottom:14px;
+        }
+
+        .hero-title{
+            color:white;
+            font-size:2.25rem;
+            line-height:1.05;
+            font-weight:900;
+            letter-spacing:-.03em;
+            margin:0;
+        }
+
+        .hero-subtitle{
+            color:rgba(255,255,255,.82);
+            font-size:1.02rem;
+            margin-top:12px;
+            max-width:760px;
+        }
+
+        .hero-tags{
+            display:flex;
+            gap:10px;
+            flex-wrap:wrap;
+            margin-top:18px;
+        }
+
+        .hero-tag{
+            background:rgba(255,255,255,.12);
+            border:1px solid rgba(255,255,255,.14);
+            color:#fff;
+            padding:8px 12px;
+            border-radius:12px;
+            font-weight:700;
+            font-size:.88rem;
+        }
+
+        .metric-grid{
+            display:grid;
+            grid-template-columns:repeat(4,minmax(0,1fr));
+            gap:14px;
+            margin:18px 0 20px 0;
+        }
+
+        .metric-card{
+            background:rgba(255,255,255,.88);
+            border:1px solid var(--line);
+            border-radius:18px;
+            padding:16px;
+            box-shadow:0 8px 22px rgba(11,37,61,.07);
+        }
+
+        .metric-label{
+            color:var(--muted);
+            font-weight:800;
+            text-transform:uppercase;
+            font-size:.76rem;
+            letter-spacing:.04em;
+        }
+
+        .metric-value{
+            color:var(--navy);
+            font-weight:900;
+            font-size:1.2rem;
+            margin-top:5px;
+        }
+
+        .metric-foot{
+            color:var(--green);
+            font-size:.78rem;
+            font-weight:800;
+            margin-top:4px;
+        }
+
+        .form-card{
+            background:#fff;
+            border:1px solid var(--line);
+            border-radius:22px;
+            padding:22px;
+            box-shadow:0 10px 28px rgba(11,37,61,.08);
+            margin:16px 0;
+        }
+
+        .section-head{
+            display:flex;
+            align-items:flex-start;
+            gap:13px;
+            margin-bottom:18px;
+            border-bottom:1px solid #EDF2F6;
+            padding-bottom:14px;
+        }
+
+        .section-icon{
+            width:44px;
+            height:44px;
+            background:linear-gradient(135deg,var(--navy),var(--blue));
+            border-radius:14px;
+            color:#fff;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            font-size:1.25rem;
+            box-shadow:0 8px 18px rgba(18,58,90,.20);
+            flex-shrink:0;
+        }
+
+        .section-title{
+            color:var(--navy);
+            font-weight:900;
+            font-size:1.35rem;
+            margin:0;
+            letter-spacing:-.02em;
+        }
+
+        .section-desc{
+            color:var(--muted);
+            font-size:.94rem;
+            margin-top:3px;
+        }
+
+        .divider-title{
+            color:var(--navy2);
+            font-size:.94rem;
+            font-weight:900;
+            text-transform:uppercase;
+            letter-spacing:.06em;
+            margin:18px 0 10px 0;
+            padding-left:10px;
+            border-left:4px solid var(--green);
+        }
+
+        .situation-box{
+            background:linear-gradient(180deg,#FFFFFF 0%,#F8FBFD 100%);
+            border:1px solid #D7E3EC;
+            border-radius:18px;
+            padding:16px;
+            margin-bottom:14px;
+            box-shadow:0 8px 20px rgba(11,37,61,.05);
+        }
+
+        .situation-title{
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            gap:10px;
+            margin-bottom:8px;
+        }
+
+        .situation-pill{
+            background:#EAF4FB;
+            color:#123A5A;
+            border:1px solid #D8E3EC;
+            border-radius:999px;
+            padding:6px 11px;
+            font-weight:900;
+            font-size:.83rem;
+        }
+
+        .callout{
+            background:linear-gradient(135deg,#FFF8DC 0%,#FFFFFF 100%);
+            border:1px solid #F2D675;
+            border-left:5px solid var(--yellow);
+            border-radius:16px;
+            padding:14px 16px;
+            color:#5A4A12;
+            font-weight:650;
+            margin:12px 0 16px 0;
+        }
+
+        .generate-panel{
+            background:linear-gradient(135deg,#0B253D 0%,#123A5A 100%);
+            color:#fff;
+            border-radius:22px;
+            padding:24px;
+            box-shadow:0 18px 35px rgba(11,37,61,.22);
+            margin-top:14px;
+        }
+
+        .generate-panel h3{
+            color:#fff;
+            margin:0 0 8px 0;
+            font-size:1.45rem;
+            font-weight:900;
+        }
+
+        .generate-panel p{
+            color:rgba(255,255,255,.78);
+            margin:0;
+        }
+
+        div[data-baseweb="tab-list"]{
+            gap:10px;
+            background:rgba(255,255,255,.58);
+            padding:10px;
+            border:1px solid #DCE7EF;
+            border-radius:18px;
+            box-shadow:0 6px 18px rgba(11,37,61,.05);
+        }
+
+        button[data-baseweb="tab"]{
+            border-radius:14px !important;
+            padding:10px 18px !important;
+            background:#FFFFFF !important;
+            border:1px solid #D8E3EC !important;
+            color:#123A5A !important;
+            font-weight:800 !important;
+        }
+
+        button[data-baseweb="tab"][aria-selected="true"]{
+            background:linear-gradient(135deg,#0B253D,#1D5F8F) !important;
+            color:#FFFFFF !important;
+            border-color:#0B253D !important;
+            box-shadow:0 8px 18px rgba(11,37,61,.18);
+        }
+
+        div.stButton > button{
+            border-radius:14px;
+            border:1px solid #0B253D;
+            background:linear-gradient(135deg,#0B253D,#1D5F8F);
+            color:#fff;
+            font-weight:900;
+            padding:.75rem 1.2rem;
+            box-shadow:0 8px 18px rgba(11,37,61,.18);
+        }
+
+        div.stDownloadButton > button{
+            border-radius:14px;
+            font-weight:900;
+            padding:.75rem 1.2rem;
+            background:#008C61;
+            color:#fff;
+            border:1px solid #008C61;
+        }
+
+        input, textarea, [data-baseweb="select"]{
+            border-radius:14px !important;
+        }
+
+        div[data-testid="stFileUploader"]{
+            background:#F7FBFD;
+            border:1px dashed #AFC6D8;
+            border-radius:18px;
+            padding:10px;
+        }
+
+        .stAlert{
+            border-radius:16px;
+        }
+
+        @media(max-width:900px){
+            .hero-content{align-items:flex-start;}
+            .brand-box{min-width:100%;max-width:100%;}
+            .hero-title{font-size:1.55rem;}
+            .metric-grid{grid-template-columns:1fr;}
+            .form-card{padding:16px;}
+            .block-container{padding-left:1rem;padding-right:1rem;}
+        }
     </style>
     """, unsafe_allow_html=True)
 
+
 def render_hero():
-    logo_b64 = img_to_base64(LOGO_PATH)
-    logo_html = f'<img src="data:image/png;base64,{logo_b64}" style="max-width:220px; width:100%; height:auto;">' if logo_b64 else '<div style="font-weight:800;color:#143c5e;">PLANGECON</div>'
+    logo_b64 = _img_b64(LOGO_PATH)
+    if logo_b64:
+        logo_html = f'<img src="data:image/png;base64,{logo_b64}" style="width:100%; max-width:245px; height:auto;" />'
+    else:
+        logo_html = '<div style="font-weight:900;color:#0B253D;font-size:1.6rem;">PLANGECON</div>'
+
     st.markdown(f"""
-    <div class="hero-wrap">
-      <div class="hero-top">
-        <div>
-          <div class="hero-title">Relatório de Inspeção<br>Engenharia / Qualidade</div>
-          <div class="hero-sub">Aplicativo técnico com visual corporativo de engenharia, geração de PDF e inclusão de fotos por situação.</div>
-          <div class="hero-chip-row">
-            <div class="hero-chip">Template oficial preservado</div>
-            <div class="hero-chip">Fotos por não conformidade</div>
-            <div class="hero-chip">DOCX + PDF</div>
-          </div>
+    <div class="pro-hero">
+        <div class="hero-content">
+            <div>
+                <div class="eyebrow">⚙️ Sistema técnico · Engenharia / Qualidade</div>
+                <h1 class="hero-title">Relatório de Inspeção<br>com padrão corporativo</h1>
+                <div class="hero-subtitle">
+                    Preenchimento em campo, registro de situações, fotos por ocorrência e geração automática em DOCX/PDF mantendo o template oficial.
+                </div>
+                <div class="hero-tags">
+                    <div class="hero-tag">📄 Template fiel</div>
+                    <div class="hero-tag">📸 Fotos por situação</div>
+                    <div class="hero-tag">✅ Rastreabilidade</div>
+                    <div class="hero-tag">📱 Uso em celular</div>
+                </div>
+            </div>
+            <div class="brand-box">{logo_html}</div>
         </div>
-        <div class="hero-logo">{logo_html}</div>
-      </div>
     </div>
     """, unsafe_allow_html=True)
 
-def open_section(title, subtitle, badge=None):
-    badge_html = f'<div class="mini-badge">{badge}</div>' if badge else ""
-    st.markdown(
-        f'<div class="section-card">{badge_html}<div class="section-title">{title}</div><div class="section-sub">{subtitle}</div>',
-        unsafe_allow_html=True
-    )
 
-def close_section():
-    st.markdown("</div>", unsafe_allow_html=True)
-
-# ==============================
-# Interface Streamlit
-
-LOGO_PATH = APP_DIR / "plangecon_logo.png"
-
-def img_to_base64(path):
-    if not path.exists():
-        return ""
-    return base64.b64encode(path.read_bytes()).decode("utf-8")
-
-def render_custom_css():
-    st.markdown("""
-    <style>
-    .stApp {background: linear-gradient(180deg, #eef3f8 0%, #f7f9fb 100%);}
-    .block-container{padding-top:1.2rem;padding-bottom:2rem;max-width:1200px;}
-    .hero-wrap{background: linear-gradient(135deg, #0f2940 0%, #143c5e 55%, #184f77 100%);
-        border-radius:18px;padding:26px 28px 22px 28px;margin-bottom:18px;
-        box-shadow:0 10px 26px rgba(15,41,64,.18);border:1px solid rgba(255,255,255,.08);}
-    .hero-top{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;}
-    .hero-title{color:#ffffff;font-weight:800;font-size:2rem;line-height:1.1;margin:0;}
-    .hero-sub{color:rgba(255,255,255,.86);font-size:1rem;margin-top:8px;}
-    .hero-chip-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;}
-    .hero-chip{background:rgba(255,255,255,.10);color:#ffffff;border:1px solid rgba(255,255,255,.12);
-        border-radius:999px;padding:7px 12px;font-size:.86rem;font-weight:600;}
-    .hero-logo{background:rgba(255,255,255,.96);border-radius:14px;padding:12px 14px;
-        box-shadow:0 6px 18px rgba(0,0,0,.16);min-width:170px;text-align:center;}
-    .section-card{background:#ffffff;border:1px solid #d9e2ec;border-radius:16px;padding:18px 18px 8px 18px;
-        box-shadow:0 6px 20px rgba(15,41,64,.06);margin-bottom:14px;}
-    .section-title{color:#143c5e;font-size:1.08rem;font-weight:800;margin-bottom:4px;}
-    .section-sub{color:#5b7083;font-size:.92rem;margin-bottom:12px;}
-    .mini-badge{display:inline-block;background:#eaf2f8;color:#143c5e;font-weight:700;font-size:.78rem;
-        border-radius:999px;padding:4px 10px;margin-bottom:8px;border:1px solid #d6e3ef;}
-    .status-panel{background: linear-gradient(180deg, #ffffff 0%, #f9fbfd 100%);border:1px solid #d9e2ec;
-        border-radius:16px;padding:14px 16px;box-shadow:0 6px 20px rgba(15,41,64,.05);}
-    .status-grid{display:grid;grid-template-columns: repeat(3, minmax(0,1fr));gap:10px;margin-top:10px;}
-    .status-item{background:#f4f8fb;border:1px solid #e1ebf3;border-radius:14px;padding:12px 14px;}
-    .status-item-label{color:#6d7f8e;font-size:.78rem;font-weight:700;text-transform:uppercase;}
-    .status-item-value{color:#143c5e;font-size:1.1rem;font-weight:800;margin-top:4px;}
-    div[data-baseweb="tab-list"]{gap:8px;}
-    button[data-baseweb="tab"]{background:#edf3f8 !important;border:1px solid #d9e2ec !important;border-radius:12px !important;padding:8px 14px !important;}
-    button[data-baseweb="tab"][aria-selected="true"]{background:#143c5e !important;color:#fff !important;border-color:#143c5e !important;}
-    div.stButton > button {border-radius: 12px;border: 1px solid #143c5e;font-weight: 700;padding: .65rem 1rem;}
-    div.stDownloadButton > button {border-radius: 12px;font-weight: 700;padding: .65rem 1rem;}
-    div[data-testid="stFileUploader"]{background:#f8fbfd;border:1px dashed #b8cad9;border-radius:14px;padding:8px;}
-    .stAlert{border-radius:14px;}
-    @media (max-width: 900px){.status-grid{grid-template-columns:1fr;}.hero-title{font-size:1.55rem;}.hero-top{align-items:flex-start;}}
-    </style>
-    """, unsafe_allow_html=True)
-
-def render_hero():
-    logo_b64 = img_to_base64(LOGO_PATH)
-    logo_html = f'<img src="data:image/png;base64,{logo_b64}" style="max-width:220px; width:100%; height:auto;">' if logo_b64 else '<div style="font-weight:800;color:#143c5e;">PLANGECON</div>'
+def metric_cards(qtd_situacoes:int, n_contratada:str, rev:str, classificacao:str):
     st.markdown(f"""
-    <div class="hero-wrap">
-      <div class="hero-top">
-        <div>
-          <div class="hero-title">Relatório de Inspeção<br>Engenharia / Qualidade</div>
-          <div class="hero-sub">Aplicativo técnico com visual corporativo de engenharia, geração de PDF e inclusão de fotos por situação.</div>
-          <div class="hero-chip-row">
-            <div class="hero-chip">Template oficial preservado</div>
-            <div class="hero-chip">Fotos por não conformidade</div>
-            <div class="hero-chip">DOCX + PDF</div>
-          </div>
+    <div class="metric-grid">
+        <div class="metric-card">
+            <div class="metric-label">Documento</div>
+            <div class="metric-value">{n_contratada or '-'}</div>
+            <div class="metric-foot">Numeração contratada</div>
         </div>
-        <div class="hero-logo">{logo_html}</div>
-      </div>
+        <div class="metric-card">
+            <div class="metric-label">Revisão</div>
+            <div class="metric-value">Rev. {rev or '0'}</div>
+            <div class="metric-foot">Controle documental</div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-label">Situações</div>
+            <div class="metric-value">{qtd_situacoes}</div>
+            <div class="metric-foot">Ocorrências registradas</div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-label">Classificação</div>
+            <div class="metric-value">{classificacao}</div>
+            <div class="metric-foot">Uso controlado</div>
+        </div>
     </div>
     """, unsafe_allow_html=True)
 
-def open_section(title, subtitle, badge=None):
-    badge_html = f'<div class="mini-badge">{badge}</div>' if badge else ""
-    st.markdown(
-        f'<div class="section-card">{badge_html}<div class="section-title">{title}</div><div class="section-sub">{subtitle}</div>',
-        unsafe_allow_html=True
-    )
 
-def close_section():
+def open_card(icon:str, title:str, desc:str):
+    st.markdown(f"""
+    <div class="form-card">
+        <div class="section-head">
+            <div class="section-icon">{icon}</div>
+            <div>
+                <div class="section-title">{title}</div>
+                <div class="section-desc">{desc}</div>
+            </div>
+        </div>
+    """, unsafe_allow_html=True)
+
+
+def close_card():
     st.markdown("</div>", unsafe_allow_html=True)
 
-# ==============================
 
-st.set_page_config(page_title='Relatório de Inspeção', page_icon='📝', layout='wide')
-st.title('📝 Relatório de Inspeção - Engenharia / Qualidade')
-st.caption('Versão fiel ao template: o app preserva o DOCX original e altera apenas os campos preenchidos.')
+def small_title(text):
+    st.markdown(f'<div class="divider-title">{text}</div>', unsafe_allow_html=True)
+
+
+st.set_page_config(page_title='Relatório de Inspeção · Plangecon', page_icon='⚙️', layout='wide')
+inject_css()
+render_hero()
 
 with st.sidebar:
-    st.header('Template')
-    uploaded_template = st.file_uploader('Usar outro template .docx', type=['docx'], accept_multiple_files=False)
-    st.caption('Opcional. Se não enviar outro, o app usa o template.docx que está no GitHub.')
+    if LOGO_PATH.exists():
+        st.image(str(LOGO_PATH), use_container_width=True)
+    st.markdown("### Painel do app")
+    st.info("Sistema de relatório técnico com layout corporativo e geração automática de documentos.")
+    st.markdown("**Fluxo de uso**")
+    st.markdown("1. Dados do relatório\n2. Situações e fotos\n3. Gerar DOCX/PDF")
     st.divider()
-    st.info('Suba no GitHub: app.py, requirements.txt, packages.txt e template.docx na tela principal do repositório.')
+    uploaded_template = st.file_uploader('Trocar template .docx', type=['docx'], accept_multiple_files=False)
+    st.caption('Opcional. Se não enviar outro, o app usa o template.docx do GitHub.')
+    st.divider()
+    st.success("Layout Pro Plangecon ativo.")
 
-# Salva template enviado temporariamente ou usa o padrão do repositório.
 template_path = DEFAULT_TEMPLATE_PATH
 if uploaded_template is not None:
     tmp_tpl_dir = Path(tempfile.mkdtemp())
@@ -1041,26 +882,40 @@ if not Path(template_path).exists():
     st.error('Template não encontrado. Suba o arquivo template.docx na mesma tela onde está o app.py no GitHub.')
     st.stop()
 
-aba1, aba2, aba3 = st.tabs(['1. Dados do relatório', '2. Situações e fotos', '3. Gerar'])
+# Valores iniciais usados também nos cards
+default_n_contratada = 'RI-MEC-002-26'
+default_rev = '0'
+default_classificacao = 'INTERNO'
+
+aba1, aba2, aba3 = st.tabs(['📋 Dados do relatório', '📸 Situações e fotos', '🚀 Gerar documento'])
+
+# Variáveis padrão para cards antes do preenchimento
+qtd = 1
+n_contratada = default_n_contratada
+rev = default_rev
+classificacao = default_classificacao
 
 with aba1:
-    st.subheader('Cabeçalho')
+    open_card("📋", "Dados principais do relatório", "Campos do cabeçalho e identificação documental. O template original continua sendo preservado.")
+    small_title("Cabeçalho do documento")
+
     c1, c2, c3 = st.columns(3)
     with c1:
         titulo_cabecalho = st.text_input('Título superior direito', value='EXTRATORES DE METAL - S11D')
         classificacao = st.selectbox('Classificação', ['INTERNO', 'CONFIDENCIAL', 'PÚBLICO'], index=0)
         n_vale = st.text_input('Nº Vale', value='-')
     with c2:
-        n_contratada = st.text_input('Nº Contratada', value='RI-MEC-002-26')
-        rev = st.text_input('Revisão', value='0')
+        n_contratada = st.text_input('Nº Contratada', value=default_n_contratada)
+        rev = st.text_input('Revisão', value=default_rev)
         fase_projeto = st.text_input('Fase do projeto', value='PROJETO DETALHADO')
     with c3:
         area_projeto = st.text_input('Área', value='COMPLEXO S11D')
         sub_area = st.text_input('Sub-área', value='USINA DE BENEFICIMENTO - PATIO DE REGULARIZAÇÃO')
         nome_projeto = st.text_input('Projeto', value='EXTRATORES DE METAL - S11D - EX-2020KS-10 E 11')
+
     pep_ls = st.text_input('PEP / LS', value='PEP C020254 LS 27-2024')
 
-    st.subheader('Revisões')
+    small_title("Controle de revisão")
     r1, r2, r3, r4 = st.columns(4)
     with r1:
         te = st.text_input('TE', value='C')
@@ -1074,7 +929,7 @@ with aba1:
     with r4:
         data_rev = st.text_input('Data', value=date.today().strftime('%d/%m/%Y'))
 
-    st.subheader('Conteúdo técnico')
+    small_title("Conteúdo técnico")
     i1, i2, i3 = st.columns(3)
     with i1:
         data_inspecao = st.date_input('Data da inspeção', value=date.today())
@@ -1083,30 +938,61 @@ with aba1:
     with i3:
         area_inspecao = st.text_input('Área da inspeção', value='Estrutura / Fixação Mecânica')
 
-    objetivo = st.text_area('2. Objetivo', value='Realizar verificação técnica dos elementos de fixação e condições de montagem da sobrebase e do conjunto do mancal do tambor, com foco na conformidade com o projeto e identificação de possíveis interferências construtivas.', height=100)
-    escopo = st.text_area('3. Escopo da inspeção', value='Parafusos da sobrebase\nParafusos do mancal do tambor\nCondições de montagem\nConservação das superfícies', height=100)
-    analise = st.text_area('5. Análise técnica geral', value='Foram identificadas inconsistências relevantes entre o material e o projeto, impactando a confiabilidade da montagem e exigindo validação da engenharia.', height=100)
-    conclusao = st.text_area('6. Conclusão', value='O sistema apresenta não conformidades críticas, sendo necessária validação técnica antes da continuidade da montagem.', height=100)
+    objetivo = st.text_area(
+        '2. Objetivo',
+        value='Realizar verificação técnica dos elementos de fixação e condições de montagem da sobrebase e do conjunto do mancal do tambor, com foco na conformidade com o projeto e identificação de possíveis interferências construtivas.',
+        height=110
+    )
+    escopo = st.text_area(
+        '3. Escopo da inspeção',
+        value='Parafusos da sobrebase\nParafusos do mancal do tambor\nCondições de montagem\nConservação das superfícies',
+        height=110
+    )
+    analise = st.text_area(
+        '5. Análise técnica geral',
+        value='Foram identificadas inconsistências relevantes entre o material e o projeto, impactando a confiabilidade da montagem e exigindo validação da engenharia.',
+        height=110
+    )
+    conclusao = st.text_area(
+        '6. Conclusão',
+        value='O sistema apresenta não conformidades críticas, sendo necessária validação técnica antes da continuidade da montagem.',
+        height=110
+    )
+    close_card()
 
 with aba2:
-    st.subheader('Situações / Não conformidades')
+    open_card("📸", "Registro das situações", "Cadastre as ocorrências, impactos, recomendações e evidências fotográficas por situação.")
+    st.markdown('<div class="callout">Dica: use uma situação por interferência, desvio, melhoria ou não conformidade. As fotos ficam vinculadas à situação correspondente.</div>', unsafe_allow_html=True)
+
     qtd = int(st.number_input('Quantidade de situações', min_value=1, max_value=20, value=1, step=1))
     situacoes = []
+
     for i in range(1, qtd + 1):
-        with st.expander(f'Situação {i:02d}', expanded=True):
-            titulo = st.text_input(f'Título da situação {i:02d}', value='Incompatibilidade de Rosca Parcial (Sobrebase)' if i == 1 else '', key=f'titulo_{i}')
-            descricao = st.text_area(f'Descrição técnica {i:02d}', value='', height=80, key=f'desc_{i}')
-            impacto = st.text_area(f'Impacto {i:02d}', value='', height=80, key=f'impacto_{i}')
-            recomendacao = st.text_area(f'Recomendação {i:02d}', value='', height=80, key=f'rec_{i}')
+        st.markdown(f'<div class="situation-box"><div class="situation-title"><div class="situation-pill">Situação {i:02d}</div></div>', unsafe_allow_html=True)
+        titulo = st.text_input(f'Título da situação {i:02d}', value='Incompatibilidade de Rosca Parcial (Sobrebase)' if i == 1 else '', key=f'titulo_{i}')
+
+        c1, c2 = st.columns(2)
+        with c1:
+            descricao = st.text_area(f'Descrição técnica {i:02d}', value='', height=95, key=f'desc_{i}')
+            impacto = st.text_area(f'Impacto {i:02d}', value='', height=95, key=f'impacto_{i}')
+        with c2:
+            recomendacao = st.text_area(f'Recomendação {i:02d}', value='', height=95, key=f'rec_{i}')
             fotos = st.file_uploader(f'Fotos da situação {i:02d}', type=['png', 'jpg', 'jpeg', 'webp'], accept_multiple_files=True, key=f'fotos_{i}')
-            captions = []
-            if fotos:
-                for j, f in enumerate(fotos, start=1):
-                    captions.append(st.text_input(f'Legenda da foto {j} - Situação {i:02d}', value=f'Foto {j} – Situação {i:02d}', key=f'cap_{i}_{j}'))
-            situacoes.append({'titulo': titulo, 'descricao': descricao, 'impacto': impacto, 'recomendacao': recomendacao, 'fotos': fotos or [], 'captions': captions})
+
+        captions = []
+        if fotos:
+            st.caption('Legendas das fotos')
+            for j, f in enumerate(fotos, start=1):
+                captions.append(st.text_input(f'Legenda da foto {j} - Situação {i:02d}', value=f'Foto {j} – Situação {i:02d}', key=f'cap_{i}_{j}'))
+
+        situacoes.append({'titulo': titulo, 'descricao': descricao, 'impacto': impacto, 'recomendacao': recomendacao, 'fotos': fotos or [], 'captions': captions})
+        st.markdown('</div>', unsafe_allow_html=True)
+
+    close_card()
 
 with aba3:
-    st.subheader('Gerar relatório')
+    metric_cards(qtd, n_contratada, rev, classificacao)
+
     dados = {
         'titulo_cabecalho': titulo_cabecalho,
         'classificacao': classificacao,
@@ -1134,25 +1020,43 @@ with aba3:
         'conclusao': conclusao,
     }
 
-    st.write('Esta versão copia o template original e substitui somente os campos, mantendo formatação, tabelas, margens, cabeçalho e estilos.')
-    if st.button('🚀 Gerar relatório fiel ao template', type='primary'):
+    st.markdown("""
+    <div class="generate-panel">
+        <h3>🚀 Gerar relatório final</h3>
+        <p>O app copia o template original e substitui somente os campos preenchidos, mantendo cabeçalho, margens, fontes, tabelas e paginação do documento.</p>
+    </div>
+    """, unsafe_allow_html=True)
+
+    st.write("")
+
+    if st.button('Gerar relatório DOCX/PDF', type='primary', use_container_width=True):
         with st.spinner('Gerando relatório...'):
             with tempfile.TemporaryDirectory() as tmp:
                 out_dir = Path(tmp)
                 try:
                     docx_path = build_docx(Path(template_path), dados, situacoes, out_dir)
                     pdf_path, pdf_err = convert_to_pdf(docx_path, out_dir)
+
                     st.success('DOCX gerado com sucesso.')
                     st.download_button(
                         '⬇️ Baixar DOCX',
                         data=docx_path.read_bytes(),
                         file_name=docx_path.name,
-                        mime='application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+                        mime='application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+                        use_container_width=True
                     )
+
                     if pdf_path:
                         st.success('PDF gerado com sucesso.')
-                        st.download_button('⬇️ Baixar PDF', data=pdf_path.read_bytes(), file_name=pdf_path.name, mime='application/pdf')
+                        st.download_button(
+                            '⬇️ Baixar PDF',
+                            data=pdf_path.read_bytes(),
+                            file_name=pdf_path.name,
+                            mime='application/pdf',
+                            use_container_width=True
+                        )
                     else:
                         st.warning(pdf_err)
+
                 except Exception as e:
                     st.error(f'Erro ao gerar relatório: {e}')

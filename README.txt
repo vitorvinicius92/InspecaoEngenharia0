@@ -1,15 +1,18 @@
-VERSÃO COM LAYOUT PLANGECON
+VERSÃO UI PRO PLANGECON
 
-Atualizações:
-- Visual mais bonito e corporativo
-- Cara de engenharia
-- Logo da Plangecon integrada
-- Mantidas as funcionalidades de geração DOCX/PDF e fotos por situação
+Mudanças:
+- Interface redesenhada com visual corporativo de engenharia
+- Cabeçalho premium com logo da Plangecon
+- Cards de status, blocos técnicos e layout mais profissional
+- Mantém geração DOCX/PDF e fotos por situação
+- Mantém o template original do relatório
 
-Arquivos para subir no GitHub:
+Subir no GitHub, soltos na raiz:
 app.py
 requirements.txt
 packages.txt
 template.docx
-README.txt
 plangecon_logo.png
+README.txt
+
+No Streamlit: Main file path = app.py
